@@ -1,0 +1,12 @@
+<div class="page-header"><h2 id="phTitle">功能建设中</h2><p>此模块正在规划中，敬请期待</p></div>
+<div class="placeholder-state">
+  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+  <p>该功能模块正在建设中，详细需求请参考产品原型文档。</p>
+</div>
+<script>
+(function(){
+  var titles={moments:'朋友圈营销', 'user-mgmt':'用户管理', 'org-task':'组织任务管理', 'meeting-query':'参会到款关联查询', 'data-stats':'数据统计', 'qa-settings':'问答设置', 'material-mgmt':'物料管理', 'welcome-config':'由创欢迎语配置', 'qa-private':'问答设置(私域)', 'material-private':'物料管理(私域)'};
+  var h=location.hash.substring(1), t=document.getElementById('phTitle');
+  if(titles[h]) t.textContent=titles[h];
+})();
+</script>

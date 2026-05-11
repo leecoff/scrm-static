@@ -1,0 +1,27 @@
+<div class="page-header"><h2>企微员工管理</h2><p>数据来自企微官方 API，为员工绑定工作流</p></div>
+<div class="toolbar"><div class="toolbar-left"><button class="btn btn-primary" id="btnBatchWorkflow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>批量设置</button></div></div>
+<div class="filter-bar" id="empFilters"></div>
+<div id="empTable"></div>
+<script>
+(function(){
+  UI.buildFilters([
+    {label:'企微号ID',name:'accountId',type:'text',placeholder:'输入精准匹配'},
+    {label:'昵称',name:'nickname',type:'text',placeholder:'输入模糊匹配'},
+    {label:'归属员工',name:'owner',type:'select',options:[{value:'zhangsan',label:'张三'},{value:'lisi',label:'李四'}]},
+    {label:'工作流',name:'workflow',type:'select',options:[{value:'wf1',label:'工作流名称1'},{value:'wf2',label:'工作流名称2'}]}
+  ],'#empFilters');
+  var empData=[{accountId:'10001',nickname:'姓名1',owner:'张三(zhangsan)',workflow:'工作流名称1'},{accountId:'10002',nickname:'姓名2',owner:'李四(lisi)',workflow:'工作流名称2'},{accountId:'10003',nickname:'姓名3',owner:'',workflow:'工作流名称3'}];
+  UI.buildTable({selectable:true,columns:[
+    {title:'企微号ID',key:'accountId'},
+    {title:'企微号头像/昵称',key:'nickname'},
+    {title:'企微号归属员工',key:'owner',render:function(r){return r.owner||'<span style="color:var(--color-text-muted)">未设置</span>';}},
+    {title:'工作流',key:'workflow',render:function(r){return'<span class="tag tag-blue">'+r.workflow+'</span>';}},
+    {title:'操作',key:'actions',render:function(r){return'<button class="btn btn-sm btn-secondary">设置归属员工</button> <button class="btn btn-sm btn-secondary">设置工作流</button>';}}
+  ]},empData,'#empTable');
+  document.getElementById('btnBatchWorkflow').addEventListener('click',function(){
+    UI.modal('批量设置工作流（已选10个企微号）',
+      '<div class="form-group"><label class="form-label">选择工作流</label><select class="form-select"><option>请选择</option><option>工作流名称1</option><option>工作流名称2</option></select></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-sm btn-secondary">清空工作流</button><button class="btn btn-sm btn-primary">设置工作流</button></div><div style="margin-top:var(--space-5)"><label class="form-label">设置企微号归属员工</label><select class="form-select"><option>请选择</option><option>张三(zhangsan)</option><option>李四(lisi)</option></select></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-sm btn-secondary">清空企微号归属员工</button><button class="btn btn-sm btn-primary">设置企微号归属员工</button></div>',
+      '<button class="btn btn-secondary">取消</button><button class="btn btn-primary">确定</button>');
+  });
+})();
+</script>

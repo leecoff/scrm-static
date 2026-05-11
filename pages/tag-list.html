@@ -1,0 +1,21 @@
+<div class="page-header"><h2>企微标签管理</h2><p>同步企微标签，接收官方回调持续更新</p></div>
+<div class="card"><div class="card-header">自动打标签规则</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)">
+    <div class="card" style="background:var(--color-info-bg);border-color:var(--color-primary)"><p style="font-weight:600">客户发送消息</p><p style="color:var(--color-text-secondary);font-size:var(--text-sm);margin-top:4px">自动打标签「已开口」</p></div>
+    <div class="card" style="background:var(--color-success-bg);border-color:var(--color-success)"><p style="font-weight:600">获取授权手机号</p><p style="color:var(--color-text-secondary);font-size:var(--text-sm);margin-top:4px">自动打标签「已授权小程序」</p></div>
+    <div class="card" style="background:var(--color-warning-bg);border-color:var(--color-warning)"><p style="font-weight:600">上报线索</p><p style="color:var(--color-text-secondary);font-size:var(--text-sm);margin-top:4px">自动打标签「已上报线索」</p></div>
+  </div>
+</div>
+<div class="filter-bar" id="tagFilters"></div>
+<div id="tagTable"></div>
+<script>
+(function(){
+  UI.buildFilters([{label:'标签名称',name:'tagName',type:'text',placeholder:'输入模糊匹配'}],'#tagFilters');
+  var tagData=[{tagName:'渠道来源',tagValues:'外呼通话中直接加微、外呼挂机短信加微、同事',tagId:'TAG001',tagValueIds:'TV001,TV002,TV003'},{tagName:'客户状态',tagValues:'10分钟未开口客户、留资客户、上报客户、开口客户、未开口客户、5分钟未开口客户、留地址客户',tagId:'TAG002',tagValueIds:'TV004~TV010'},{tagName:'渠道来源',tagValues:'外呼通话中直接加微',tagId:'TAG003',tagValueIds:'TV011'}];
+  UI.buildTable({columns:[
+    {title:'标签名称',key:'tagName',width:'200px'},
+    {title:'标签值',key:'tagValues',render:function(r){return(r.tagValues||'').split('、').map(function(v){return'<span class="tag tag-blue" style="margin:2px">'+v+'</span>';}).join('');}},
+    {title:'标签ID',key:'tagId',width:'150px',render:function(r){return'<code>'+r.tagId+'</code>';}}
+  ]},tagData,'#tagTable');
+})();
+</script>

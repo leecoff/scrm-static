@@ -1,0 +1,32 @@
+<div class="page-header"><h2>企微号管理</h2><p>查看企微号在线状态，支持掉线提醒。数据来源：由创回调实时更新。</p></div>
+<div class="toolbar"><div class="toolbar-left"><button class="btn btn-primary" id="btnScanLogin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect width="8" height="8" x="8" y="8" rx="1"/></svg>扫码上号</button></div></div>
+<div class="filter-bar" id="accountFilters"></div>
+<div id="accountTable"></div>
+<script>
+(function(){
+  UI.buildFilters([
+    {label:'昵称/实名',name:'keyword',type:'text',placeholder:'输入模糊匹配'},
+    {label:'在线状态',name:'onlineStatus',type:'select',options:[{value:'online',label:'在线'},{value:'offline',label:'离线'}]},
+    {label:'异常状态',name:'errorStatus',type:'select',options:[{value:'normal',label:'正常'},{value:'error',label:'异常'},{value:'banned',label:'被封禁'}]},
+    {label:'机器人编号',name:'robotId',type:'text',placeholder:'输入精准匹配'}
+  ],'#accountFilters');
+  var data=[
+    {name:'姓名1',corp:'@企业简称',realName:'实名1',onlineTime:'2026-03-08 13:43:46',onlineStatus:'online',errorStatus:'normal',robotId:'3DDA7BBFB33A2C5'},
+    {name:'姓名2',corp:'@企业简称',realName:'实名2',onlineTime:'2026-03-08 13:43:46',onlineStatus:'offline',errorStatus:'normal',robotId:'3DDA7BBFB33A2C6'},
+    {name:'姓名3',corp:'@企业简称',realName:'实名3',onlineTime:'2026-03-08 13:43:46',onlineStatus:'online',errorStatus:'banned',robotId:'3DDA7BBFB33A2C7'}
+  ];
+  UI.buildTable({columns:[
+    {title:'头像/昵称',key:'name'},
+    {title:'@企业简称',key:'corp'},
+    {title:'实名',key:'realName'},
+    {title:'上号时间',key:'onlineTime'},
+    {title:'在线状态',key:'onlineStatus',render:function(r){var m={online:'<span class="status-dot status-online"></span>在线',offline:'<span class="status-dot status-offline"></span>离线'};return m[r.onlineStatus]||r.onlineStatus;}},
+    {title:'异常状态',key:'errorStatus',render:function(r){var m={normal:'<span class="tag tag-green">正常</span>',error:'<span class="tag tag-red">异常</span>',banned:'<span class="tag tag-red">被封禁</span>'};return m[r.errorStatus]||r.errorStatus;}},
+    {title:'机器人编号',key:'robotId',render:function(r){return '<code style="font-size:var(--text-sm)">'+r.robotId+'</code>';}},
+    {title:'操作',key:'actions',render:function(r){return r.onlineStatus==='online'?'<button class="btn btn-sm btn-danger">退出登录</button>':'<button class="btn btn-sm btn-primary">扫码登录</button>';}}
+  ]},data,'#accountTable');
+  document.getElementById('btnScanLogin').addEventListener('click',function(){
+    UI.modal('扫码上号','<div class="form-group"><label class="form-label">使用企微扫描二维码</label><div class="chart-placeholder" style="height:180px">[二维码占位]</div></div><div class="form-group"><label class="form-label">验证企微验证码</label><input class="form-input" placeholder="输入手机企微显示的验证码"></div><div class="form-group"><label class="form-label">选择所在城市</label><select class="form-select"><option>请选择手机微信所在真实地址</option><option>北京</option><option>上海</option></select></div><p style="font-size:var(--text-sm);color:var(--color-text-secondary)">账号初次登录时长建议在8小时以上再进行群发等其他操作</p>','<button class="btn btn-secondary">取消</button><button class="btn btn-primary">下一步</button>');
+  });
+})();
+</script>
