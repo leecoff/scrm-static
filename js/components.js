@@ -75,5 +75,27 @@ var UI = {
       });
     });
     if (tabs[activeIndex] && tabs[activeIndex].onActivate) tabs[activeIndex].onActivate();
+  },
+
+  buildSteps: function(steps, activeIndex) {
+    var container = document.createElement('div');
+    container.className = 'steps';
+    var h = '';
+    steps.forEach(function(title, i) {
+      var state = i < activeIndex ? 'completed' : (i === activeIndex ? 'active' : 'pending');
+      var circleContent = i < activeIndex
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>'
+        : (i + 1);
+      h += '<div class="step-item ' + state + '">';
+      h += '<div class="step-circle ' + state + '">' + circleContent + '</div>';
+      h += '<span class="step-title">' + title + '</span>';
+      h += '</div>';
+      if (i < steps.length - 1) {
+        var lineState = i < activeIndex ? 'completed' : 'pending';
+        h += '<div class="step-line ' + lineState + '"></div>';
+      }
+    });
+    container.innerHTML = h;
+    return container;
   }
 };
