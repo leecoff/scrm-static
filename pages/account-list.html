@@ -52,7 +52,7 @@
         contentEl.innerHTML =
           '<p style="margin-bottom:var(--space-4)">使用企微扫描二维码</p>' +
           '<div class="chart-placeholder" style="height:180px">[二维码占位]</div>';
-        footerHTML = '<button class="btn btn-secondary btn-prev">返回上一步</button>';
+        footerHTML = '<button class="btn btn-secondary btn-prev">返回上一步</button><button class="btn btn-primary btn-next">已扫码，下一步</button>';
       } else if (currentStep === 2) {
         contentEl.innerHTML =
           '<h4 style="font-size:var(--text-md);font-weight:600;margin-bottom:var(--space-4)">验证企微验证码</h4>' +
@@ -66,7 +66,17 @@
       var nextBtn = footerEl.querySelector('.btn-next');
       var prevBtn = footerEl.querySelector('.btn-prev');
       var confirmBtn = footerEl.querySelector('.btn-confirm');
-      if (nextBtn) nextBtn.addEventListener('click', function() { currentStep++; renderStep(); });
+      if (nextBtn) nextBtn.addEventListener('click', function() {
+        if (currentStep === 0) {
+          var agreeCheck = bodyEl.querySelector('#agreeCheck');
+          if (agreeCheck && !agreeCheck.checked) {
+            UI.toast('请先同意《销售AI助手用户使用规范》', 'warning');
+            return;
+          }
+        }
+        currentStep++;
+        renderStep();
+      });
       if (prevBtn) prevBtn.addEventListener('click', function() { currentStep--; renderStep(); });
       if (confirmBtn) confirmBtn.addEventListener('click', modal.close);
     }
