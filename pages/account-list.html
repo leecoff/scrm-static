@@ -25,8 +25,53 @@
     {title:'机器人编号',key:'robotId',render:function(r){return '<code style="font-size:var(--text-sm)">'+r.robotId+'</code>';}},
     {title:'操作',key:'actions',render:function(r){return r.onlineStatus==='online'?'<button class="btn btn-sm btn-danger">退出登录</button>':'<button class="btn btn-sm btn-primary">扫码登录</button>';}}
   ]},data,'#accountTable');
+
   document.getElementById('btnScanLogin').addEventListener('click',function(){
-    UI.modal('扫码上号','<div class="form-group"><label class="form-label">使用企微扫描二维码</label><div class="chart-placeholder" style="height:180px">[二维码占位]</div></div><div class="form-group"><label class="form-label">验证企微验证码</label><input class="form-input" placeholder="输入手机企微显示的验证码"></div><div class="form-group"><label class="form-label">选择所在城市</label><select class="form-select"><option>请选择手机微信所在真实地址</option><option>北京</option><option>上海</option></select></div><p style="font-size:var(--text-sm);color:var(--color-text-secondary)">账号初次登录时长建议在8小时以上再进行群发等其他操作</p>','<button class="btn btn-secondary">取消</button><button class="btn btn-primary">下一步</button>');
+    var currentStep = 0;
+    var stepNames = ['选择方式', '扫码', '验证码'];
+    var modal = UI.modal('扫码上号', '<div id="stepsContainer"></div><div id="stepContent"></div>', '', {width:'520px'});
+    var bodyEl = modal.overlay.querySelector('.modal-body');
+    var footerEl = modal.overlay.querySelector('.modal-footer');
+
+    function renderStep() {
+      var stepsEl = UI.buildSteps(stepNames, currentStep);
+      var container = bodyEl.querySelector('#stepsContainer');
+      container.innerHTML = '';
+      container.appendChild(stepsEl);
+
+      var contentEl = bodyEl.querySelector('#stepContent');
+      var footerHTML = '';
+
+      if (currentStep === 0) {
+        contentEl.innerHTML =
+          '<div class="form-group"><label class="form-label">扫码登录方式</label><label class="form-check"><input type="radio" name="loginType" checked value="scan"> 扫码登录</label><p class="form-hint" style="margin-top:var(--space-2)">账号初次登录时长建议在8小时以上再进行群发等其他操作</p></div>' +
+          '<div class="form-group"><label class="form-label">选择所在城市</label><select class="form-select"><option>请选择手机微信所在真实地址</option><option>北京</option><option>上海</option></select></div>' +
+          '<div class="form-group"><label class="form-check"><input type="checkbox" id="agreeCheck"> 同意<a href="javascript:void(0)">《销售AI助手用户使用规范》</a></label></div>';
+        footerHTML = '<button class="btn btn-secondary modal-cancel">取消</button><button class="btn btn-primary btn-next">下一步</button>';
+      } else if (currentStep === 1) {
+        contentEl.innerHTML =
+          '<p style="margin-bottom:var(--space-4)">使用企微扫描二维码</p>' +
+          '<div class="chart-placeholder" style="height:180px">[二维码占位]</div>';
+        footerHTML = '<button class="btn btn-secondary btn-prev">返回上一步</button>';
+      } else if (currentStep === 2) {
+        contentEl.innerHTML =
+          '<h4 style="font-size:var(--text-md);font-weight:600;margin-bottom:var(--space-4)">验证企微验证码</h4>' +
+          '<div class="form-group"><label class="form-label">输入手机企微显示的验证码</label><input class="form-input" placeholder="请输入验证码"></div>';
+        footerHTML = '<button class="btn btn-primary btn-confirm">确定</button>';
+      }
+
+      footerEl.innerHTML = footerHTML;
+
+      footerEl.querySelector('.modal-cancel') && footerEl.querySelector('.modal-cancel').addEventListener('click', modal.close);
+      var nextBtn = footerEl.querySelector('.btn-next');
+      var prevBtn = footerEl.querySelector('.btn-prev');
+      var confirmBtn = footerEl.querySelector('.btn-confirm');
+      if (nextBtn) nextBtn.addEventListener('click', function() { currentStep++; renderStep(); });
+      if (prevBtn) prevBtn.addEventListener('click', function() { currentStep--; renderStep(); });
+      if (confirmBtn) confirmBtn.addEventListener('click', modal.close);
+    }
+
+    renderStep();
   });
 })();
 </script>
