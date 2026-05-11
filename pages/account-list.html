@@ -2,6 +2,28 @@
 <div class="toolbar"><div class="toolbar-left"><button class="btn btn-primary" id="btnScanLogin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect width="8" height="8" x="8" y="8" rx="1"/></svg>扫码上号</button></div></div>
 <div class="filter-bar" id="accountFilters"></div>
 <div id="accountTable"></div>
+<div class="card" style="margin-top:var(--space-6);padding:var(--space-6)">
+  <h3 style="font-size:var(--text-lg);font-weight:600;margin-bottom:var(--space-4)">企微号托管</h3>
+  <h4 style="font-size:var(--text-md);font-weight:500;margin-bottom:var(--space-3)">业务流程</h4>
+  <div style="margin-bottom:var(--space-4)">
+    <div class="flow-node" style="display:inline-flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      产品运营
+    </div>
+  </div>
+  <div class="flow-diagram">
+    <div class="flow-node">新企微号</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node highlight">扫码上号</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">企微号掉线</div>
+  </div>
+  <ul style="list-style:disc;padding-left:var(--space-5);color:var(--color-text-secondary);font-size:var(--text-sm);margin-top:var(--space-4);line-height:2">
+    <li>200个企微号专人运营（理论上每个企微号需要一个手机号、一台手机）</li>
+    <li>在企微管理后台，使用企微扫码上号</li>
+    <li>持线后通知，及时上号</li>
+  </ul>
+</div>
 <script>
 (function(){
   UI.buildFilters([
