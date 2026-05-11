@@ -79,3 +79,17 @@
 .tab { padding: var(--space-3) var(--space-5); font-size: var(--text-base); font-weight: 500; color: var(--color-text-secondary); cursor: pointer; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all var(--transition-fast); background: none; font-family: var(--font-family); }
 .tab:hover { color: var(--color-foreground); }
 .tab.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+
+/* === Steps === */
+.steps { display: flex; align-items: center; justify-content: center; padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); }
+.step-item { display: flex; align-items: center; gap: var(--space-2); }
+.step-circle { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); font-weight: 600; flex-shrink: 0; }
+.step-circle.completed { background: var(--color-success); color: var(--color-on-primary); }
+.step-circle.active { background: var(--color-primary); color: var(--color-on-primary); }
+.step-circle.pending { background: var(--color-muted); color: var(--color-text-muted); }
+.step-title { font-size: var(--text-sm); color: var(--color-text-secondary); white-space: nowrap; }
+.step-item.active .step-title { color: var(--color-foreground); font-weight: 600; }
+.step-item.completed .step-title { color: var(--color-success); }
+.step-line { width: 40px; height: 2px; margin: 0 var(--space-2); flex-shrink: 0; }
+.step-line.completed { background: var(--color-success); }
+.step-line.pending { background: var(--color-border); }
